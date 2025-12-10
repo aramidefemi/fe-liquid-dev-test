@@ -1,4 +1,608 @@
+ 
+<style>
+.section-padding {
+    padding-top: 36px;
+    padding-bottom: 36px;
+  }
 
-{% for product in collection.products %}
-  {{ product | json }}
-{% endfor %}
+  @media screen and (min-width: 750px) {
+    .section-padding {
+      padding-top: 36px;
+      padding-bottom: 36px;
+    }
+  }
+
+  .product-blocks {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    max-width: 636px;
+    margin: 0 auto;
+  }
+
+  @media screen and (min-width: 990px) {
+    .product-blocks {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+    }
+  }
+
+  .product-block__card {
+    position: relative;
+    width: 306px;
+    min-height: 530px;
+    background: #f7f8fb;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-block__badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-family: 'Radio Canada Big', var(--font-body-family);
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 1;
+    color: #ffffff;
+  }
+
+  .product-block__media {
+    width: 306px;
+    height: 306px;
+    background: #f1f2f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-block__slide {
+    
+    width: 306px;
+    height: 306px;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    display: none;
+  }
+
+  .product-block__slide.is-active {
+    display: flex;
+
+  }
+
+  .product-block__slide img {
+    width: 85%;
+    height: 85%;
+    margin: auto;
+    object-fit: contain;
+  }
+
+  .product-block__slider-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+  }
+
+  .product-block__slider-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: #d5d7dc;
+    cursor: pointer;
+    transition: width 0.2s ease, background-color 0.2s ease;
+  }
+
+  .product-block__slider-dot.is-active {
+    width: 18px;
+    background: #09121F;
+  }
+
+  .product-block__slider[data-media-count="1"] .product-block__slider-dots {
+    display: none;
+  }
+
+  .product-block__content {
+    flex: 1;
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    min-height: 240px;
+    height: 280px;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    border-top: none; 
+    box-shadow: 0px 0px 2px 0px #09121F33;
+  }
+
+  .product-block__title {
+    font-family: 'Radio Canada Big', var(--font-heading-family);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1;
+    margin: 0 0 8px;
+    color: #09121F;
+  }
+  h2 {
+    marin-bottom: 0;
+  }
+
+  .product-block__description {
+    font-family: 'Radio Canada Big', var(--font-body-family);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1;
+    margin: 0 0 14px;
+    color: #09121F;
+  }
+
+  .product-block__price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .product-block__price-current {
+    display: block;
+    font-family: 'Radio Canada Big', var(--font-heading-family);
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1;
+    color: #09121F;
+  }
+
+  .product-block__price-savings {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .product-block__price-was {
+    background: #EB00001A;
+    color: #09121F;
+    border: 1px solid #EB0000;
+    border-radius: 14px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: line-through;
+  }
+
+  .product-block__price-save {
+    background: #00920A1A;
+    color: #09121F;
+    border: 1px solid #00920A;
+    border-radius: 14px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .product-block__features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-family: 'Radio Canada Big', var(--font-body-family);
+    font-weight: 400;
+    font-size: 12px;
+    color: #09121F;
+  }
+
+  .product-block__features li {
+    
+
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .product-block__form {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+
+  .product-block__quantity quantity-input {
+    width: 122px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .product-block__quantity .quantity__button {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    color: #6b7280;
+    flex-shrink: 0;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+  }
+
+  .product-block__quantity .quantity__button:hover {
+    background: #f9fafb;
+  }
+
+  .product-block__quantity .quantity__button:active {
+    background: #f3f4f6;
+  }
+
+  .product-block__quantity .quantity__button svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .product-block__quantity .quantity__input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-family: 'Radio Canada Big', var(--font-body-family);
+    font-size: 16px;
+    font-weight: 400;
+    color: #09121F;
+    padding: 0;
+    height: 100%;
+    -moz-appearance: textfield;
+    min-width: 0;
+  }
+
+  .product-block__quantity .quantity__input::-webkit-outer-spin-button,
+  .product-block__quantity .quantity__input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .product-block__quantity .quantity__input:focus {
+    outline: none;
+  }
+
+  .product-block__quantity quantity-input:focus-within {
+    outline: 2px dotted #0066cc;
+    outline-offset: 2px;
+  }
+
+  .product-block__button {
+    flex: 1;
+    min-height: 44px;
+    border-radius: 12px;
+    background: #09121F;
+    color: #fff;
+    border: none;
+    position: relative;
+    padding: 14px 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .product-block__button:hover {
+    background: #09121F;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .product-block__button .loading-overlay__spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+  }
+
+  .product-block__button.loading .loading-overlay__spinner {
+    display: inline-block;
+  }
+
+  .product-block__button.loading span:not(.loading-overlay__spinner) {
+    opacity: 0;
+  }
+  .product-block__button-text {
+    font-family: 'Radio Canada Big', var(--font-body-family);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1;
+    color: #fff;
+    
+  }
+</style>
+<section class="gradient">
+  <div class="page-width section-padding">
+    <div class="product-blocks">
+      {%- for product in collection.products -%}
+        <div class="product-block">
+          <div class="product-block__card">
+            {%- for tag in product.tags -%}
+              {%- if tag == 'Best Seller' -%}
+                <div class="product-block__badge" style="background-color: #09121F;">
+                  Bestseller
+                </div>
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+
+            <div class="product-block__media">
+              <product-media-slider class="product-block__slider" data-media-count="{{ product.media.size }}">
+                <div class="product-block__slider-track">
+                  {%- for media in product.media -%}
+                    <div class="product-block__slide{% if forloop.first %} is-active{% endif %}">
+                      <img
+                        src="{{ media.src }}"
+                        alt="{{ media.alt | escape }}"
+                        loading="lazy"
+                        width="{{ media.width }}"
+                        height="{{ media.height }}"
+                      >
+                    </div>
+                  {%- endfor -%}
+                </div>
+                {%- if product.media.size > 1 -%}
+                  <div class="product-block__slider-dots">
+                    {%- for media in product.media -%}
+                      <button
+                        class="product-block__slider-dot{% if forloop.first %} is-active{% endif %}"
+                        type="button"
+                        aria-label="Image {{ forloop.index }}"
+                        data-index="{{ forloop.index0 }}"
+                      ></button>
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+              </product-media-slider>
+            </div>
+
+            <div class="product-block__content">
+              <h3 class="product-block__title">{{ product.title | escape }}</h3>
+
+              {%- for metafield in product.metafields -%}
+                {%- if metafield.namespace == 'custom' and metafield.key == 'product_excerpt' -%}
+                  <p class="product-block__description">{{ metafield.value }}</p>
+                  {%- break -%}
+                {%- elsif forloop.last -%}
+                  {%- if product.content != blank -%}
+                    <p class="product-block__description">{{ product.content | strip_html }}</p>
+                  {%- elsif product.description != blank -%}
+                    <p class="product-block__description">{{ product.description | strip_html | truncatewords: 20 }}</p>
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if product.metafields.size == 0 -%}
+                {%- if product.content != blank -%}
+                  <p class="product-block__description">{{ product.content | strip_html }}</p>
+                {%- elsif product.description != blank -%}
+                  <p class="product-block__description">{{ product.description | strip_html | truncatewords: 20 }}</p>
+                {%- endif -%}
+              {%- endif -%}
+
+              <div class="product-block__price">
+                <span class="product-block__price-current">{{ product.price | money }}</span>
+                {%- if product.compare_at_price > product.price -%}
+                  <div class="product-block__price-savings">
+                    <span class="product-block__price-was">Was {{ product.compare_at_price | money }}</span>
+                    <span class="product-block__price-save">Save {{ product.compare_at_price | minus: product.price | money }}</span>
+                  </div>
+                {%- endif -%}
+              </div>
+
+              <ul class="product-block__features">
+                {%- for metafield in product.metafields -%}
+                  {%- if metafield.namespace == 'custom' and metafield.key == 'protein_per_serving' -%}
+                    <li>{{ metafield.value }} Protein</li>
+                  {%- elsif metafield.namespace == 'custom' and metafield.key == 'low_calories' and metafield.value == true -%}
+                    <li>Low Calories</li>
+                  {%- elsif metafield.namespace == 'custom' and metafield.key == 'low_sugar' and metafield.value == true -%}
+                    <li>Low Sugar</li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+
+
+                <div class="product-block__form">
+                  <div class="product-block__quantity">
+                    <quantity-input class="quantity">
+                      <button class="quantity__button no-js-hidden" name="minus" type="button" aria-label="Decrease quantity">
+                      
+                        <svg aria-hidden="true" focusable="false" width="10" height="2" viewBox="0 0 10 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M1 1H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                      </button>
+                      <input
+                        class="quantity__input"
+                        type="number"
+                        name="quantity"
+                        id="Quantity-{{ product.id }}"
+                        data-cart-quantity="0"
+                        data-min="{{ product.variants.first.quantity_rule.min }}"
+                        min="{{ product.variants.first.quantity_rule.min }}"
+                        {% if product.variants.first.quantity_rule.max != null %}
+                          data-max="{{ product.variants.first.quantity_rule.max }}"
+                          max="{{ product.variants.first.quantity_rule.max }}"
+                        {% endif %}
+                        step="{{ product.variants.first.quantity_rule.increment }}"
+                        value="{{ product.variants.first.quantity_rule.min }}"
+                        form="product-form-{{ product.id }}"
+                      >
+                      <button class="quantity__button no-js-hidden" name="plus" type="button" aria-label="Increase quantity">
+                          <svg aria-hidden="true" focusable="false" width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M1 5H9M5 1V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                      </button>
+                    </quantity-input>
+                  </div>
+
+                  <product-form>
+                    <form action="/cart/add" method="post" id="product-form-{{ product.id }}" class="form" novalidate="novalidate" data-type="add-to-cart-form">
+                      <input type="hidden" name="form_type" value="product">
+                      <input type="hidden" name="utf8" value="✓">
+                      <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+                      <button
+                        type="submit"
+                        name="add"
+                        class="product-block__button "
+                        aria-haspopup="dialog"
+                        {% if product.variants.first.available == false %}disabled{% endif %}
+                      >
+                        <span class="product-block__button-text">
+                          {%- if product.variants.first.available -%}
+                            Add to Cart
+                          {%- else -%}
+                            Sold Out
+                          {%- endif -%}
+                        </span>
+                        <div class="loading-overlay__spinner hidden">
+                          <svg aria-hidden="true" focusable="false" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                            <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30" stroke="#ffffff"></circle>
+                          </svg>
+                        </div>
+                      </button>
+                    </form>
+                  </product-form>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  if (!customElements.get('product-media-slider')) {
+    customElements.define('product-media-slider', class ProductMediaSlider extends HTMLElement {
+      constructor() {
+        super();
+        this.slides = Array.from(this.querySelectorAll('.product-block__slide'));
+        this.dots = Array.from(this.querySelectorAll('.product-block__slider-dot'));
+        this.index = 0;
+        this.bindEvents();
+      }
+
+      bindEvents() {
+        if (this.slides.length === 0) return;
+        if (this.slides.length === 1) {
+          this.slides[0].classList.add('is-active');
+          return;
+        }
+        this.dots.forEach((dot) => {
+          dot.addEventListener('click', () => {
+            const nextIndex = Number(dot.dataset.index);
+            this.goTo(nextIndex);
+          });
+        });
+
+        this.addEventListener('touchstart', this.onTouchStart.bind(this), { passive: true });
+        this.addEventListener('touchmove', this.onTouchMove.bind(this), { passive: true });
+        this.addEventListener('touchend', this.onTouchEnd.bind(this));
+      }
+
+      goTo(next) {
+        if (next === this.index) return;
+        this.slides[this.index].classList.remove('is-active');
+        this.dots[this.index]?.classList.remove('is-active');
+        this.index = Math.max(0, Math.min(next, this.slides.length - 1));
+        this.slides[this.index].classList.add('is-active');
+        this.dots[this.index]?.classList.add('is-active');
+      }
+
+      onTouchStart(e) {
+        this.touchStartX = e.touches[0].clientX;
+      }
+
+      onTouchMove(e) {
+        this.touchMoveX = e.touches[0].clientX;
+      }
+
+      onTouchEnd() {
+        if (this.touchStartX == null || this.touchMoveX == null) return;
+        const delta = this.touchStartX - this.touchMoveX;
+        const threshold = 40;
+        if (delta > threshold && this.index < this.slides.length - 1) this.goTo(this.index + 1);
+        if (delta < -threshold && this.index > 0) this.goTo(this.index - 1);
+        this.touchStartX = null;
+        this.touchMoveX = null;
+      }
+    });
+  }
+
+  // Fallback add-to-cart for this section (handles iframe preview and ensures a request is sent)
+  document.addEventListener('DOMContentLoaded', () => {
+    const sectionRoot = document.currentScript.closest('section');
+    if (!sectionRoot) return;
+
+    sectionRoot.querySelectorAll('product-form form').forEach((form) => {
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const spinner = submitBtn?.querySelector('.loading-overlay__spinner');
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!submitBtn) return;
+        submitBtn.classList.add('loading');
+        spinner?.classList.remove('hidden');
+        submitBtn.setAttribute('aria-disabled', 'true');
+
+        const formData = new FormData(form);
+        formData.set('quantity', form.querySelector('[name="quantity"]')?.value || 1);
+
+        fetch('/cart/add.js', {
+          method: 'POST',
+          headers: { 'X-Requested-With': 'XMLHttpRequest' },
+          body: formData
+        })
+          .then((r) => r.json())
+          .then((json) => {
+            if (json.status && json.status !== 200) {
+              console.error('Add to cart error:', json);
+            }
+            // Simple feedback: reload cart/mini-cart if present
+            if (window?.Shopify?.cart) {
+              window.location.reload();
+            }
+          })
+          .catch((e) => console.error('Add to cart fetch failed', e))
+          .finally(() => {
+            submitBtn.classList.remove('loading');
+            spinner?.classList.add('hidden');
+            submitBtn.removeAttribute('aria-disabled');
+          });
+      });
+    });
+  });
+</script>
+
